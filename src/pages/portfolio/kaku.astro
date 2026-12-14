@@ -4,7 +4,7 @@ import AppPurchaseGuide from '../../components/AppPurchaseGuide.astro';
 import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 ---
 
-<Layout title="Kaku | san serif" description="A Japanese notebook for learning in the flow of writing: instant offline dictionary lookups, form insertion, word-by-word reading and listening, on-device writing suggestions, OCR and optional iCloud sync." image="/images/kaku-poster.jpg">
+<Layout title="Kaku | san serif" description="A Japanese notebook with an offline dictionary, conjugation-aware writing tools, on-device writing review, OCR, note translation and iCloud sync. Ask Kaku about Japanese vocabulary, grammar, conjugations and everyday expressions." image="/images/kaku-poster.jpg">
 	<main class="wrapper">
 
 		<section class="app-hero">
@@ -29,7 +29,7 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 			<div class="app-intro">
 				<h1>Kaku</h1>
 				<p class="description">
-					Write Japanese with your dictionary just above the keyboard. Look up words as they change form, insert conjugations into a note, and ask for on-device writing suggestions when you want a second pair of eyes.
+					Write Japanese with your dictionary just above the keyboard. Look up conjugated forms and insert them into notes, then use Ask Kaku for clear answers about vocabulary, grammar, conjugations, translations and everyday phrases. Its on-device tutor and writing review use Apple Intelligence on supported devices, with offline dictionary and conjugation help available too.
 				</p>
 
 				<a href="https://apps.apple.com/au/app/kaku-japanese-dictionary/id1515101339" class="app-store-link">
@@ -66,6 +66,14 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 				</div>
 				<h3>Translate Your Notes</h3>
 				<p>Check your sentence structure by translating an entire note into your native language, with support for 20 languages.</p>
+			</div>
+
+			<div class="detail-card">
+				<div class="floating-container">
+					<img src="/kaku-icon.png" alt="Kaku app icon" class="modular-image" />
+				</div>
+				<h3>Ask Kaku</h3>
+				<p>Ask about Japanese words, grammar, conjugations, translations or everyday expressions. On supported devices, the on-device tutor gives clear explanations and useful follow-up questions.</p>
 			</div>
 
 		</section>
@@ -172,7 +180,7 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 
 	.details-grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(4, 1fr);
 		gap: 60px;
 		margin-bottom: 120px;
 	}

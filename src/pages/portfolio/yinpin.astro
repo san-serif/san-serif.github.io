@@ -4,7 +4,7 @@ import AppPurchaseGuide from '../../components/AppPurchaseGuide.astro';
 import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 ---
 
-<Layout title="Yinpin | san serif" description="Learn Chinese the easy way through Pinyin. Type readings from memory, then connect them to characters, example sentences, and grammar in context." image="/images/yinpin-poster.jpg">
+<Layout title="Yinpin | san serif" description="Learn Chinese through Pinyin and Jyutping, with HSK flashcards, on-device AI sentence breakdowns, Mandarin conversation practice, dictionary lookup and iCloud sync." image="/images/yinpin-poster.jpg">
 	<main class="wrapper">
 
 		<section class="app-hero">
@@ -29,7 +29,7 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 			<div class="app-intro">
 				<h1>Yinpin</h1>
 				<p class="description">
-					Learn Chinese the easy way through Pinyin. Type the readings you remember, then see how they connect to characters, meanings, and real sentences. You can also study Cantonese with Jyutping.
+					Learn Chinese through Pinyin: type readings from memory, then connect them to characters, meanings and real sentences. AI sentence breakdowns explain examples on supported Apple Intelligence devices, while Yinpin Premium adds guided Mandarin conversation practice with Xiao Yin. Cantonese learners can study with Jyutping.
 				</p>
 
 				<a href="https://apps.apple.com/au/app/yinpin-pinyin-dictionary/id6798315086" class="app-store-link">
@@ -56,8 +56,8 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 				<div class="floating-container">
 					<img src="/images/yinpin-analyse.png" alt="Yinpin Chinese sentence analysis" class="modular-image" />
 				</div>
-				<h3>Learn Every Word in Context</h3>
-				<p>Every card pairs its word with an example sentence and breakdown, connecting Pinyin to real Chinese usage instead of leaving pronunciation isolated.</p>
+				<h3>AI Sentence Breakdown</h3>
+				<p>On supported Apple Intelligence devices, get a complete translation and phrase-by-phrase explanation grounded in the sentence and dictionary. Dictionary word analysis remains available when the on-device model is unavailable.</p>
 			</div>
 
 			<div class="detail-card">
@@ -66,6 +66,14 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 				</div>
 				<h3>Your Dictionary, Everywhere</h3>
 				<p>Look up characters and words instantly, then keep your learning progress in sync across iPhone, iPad, and Mac with iCloud.</p>
+			</div>
+
+			<div class="detail-card">
+				<div class="floating-container">
+					<img src="/yinpin-icon.png?v=20261103" alt="Yinpin app icon" class="modular-image" />
+				</div>
+				<h3>Talk with Xiao Yin</h3>
+				<p>Practise Mandarin with guided conversation. Type or dictate a reply, check the on-device transcript, then study responses with Pinyin, audio and translations. Talk is included with Yinpin Premium.</p>
 			</div>
 
 		</section>
@@ -170,7 +178,7 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 
 	.details-grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(4, 1fr);
 		gap: 60px;
 		margin-bottom: 120px;
 	}
