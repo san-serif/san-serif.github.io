@@ -1,0 +1,193 @@
+---
+import ToolPage from '../../components/tools/ToolPage.astro';
+---
+
+<ToolPage title="Korean Basic Conjugator" description="Generate common Korean verb and adjective forms in your browser, following Sajeon’s free basic conjugation behavior. Enter a Hangul dictionary form ending in 다.">
+  <section class="tool-panel" aria-label="Korean basic conjugator">
+    <div id="korean-controls" role="group" aria-label="Korean conjugator controls">
+      <label for="korean-input">Korean dictionary form</label>
+      <p id="korean-help" class="field-hint">Enter one verb or adjective in Hangul, ending in 다.</p>
+      <input id="korean-input" type="text" lang="ko" autocomplete="off" spellcheck="false" aria-describedby="korean-help" placeholder="먹다" required />
+
+      <fieldset>
+        <legend>Part of speech</legend>
+        <label class="choice"><input type="radio" name="partOfSpeech" value="verb" checked /> Verb</label>
+        <label class="choice"><input type="radio" name="partOfSpeech" value="adjective" /> Adjective</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Speech level</legend>
+        <label class="choice"><input type="radio" name="politeness" value="casual" /> Casual</label>
+        <label class="choice"><input type="radio" name="politeness" value="standard" checked /> Standard polite</label>
+        <label class="choice"><input type="radio" name="politeness" value="formal" /> Formal</label>
+      </fieldset>
+
+      <div class="actions">
+        <button id="generate-korean" class="primary-button" type="button">Show basic forms</button>
+        <button id="clear-korean" class="clear-button" type="button">Clear</button>
+      </div>
+    </div>
+
+    <p id="korean-status" class="status" role="status" aria-live="polite"></p>
+    <section id="korean-results" class="results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">Basic forms</h2>
+      <ol id="korean-results-list" class="results-list"></ol>
+    </section>
+  </section>
+
+  <noscript><p class="noscript-note">Turn on JavaScript to generate forms. The examples, limitations, and Korean lesson links below are still available.</p></noscript>
+
+  <section class="tool-guide" aria-labelledby="tool-guide-title">
+    <h2 id="tool-guide-title">Quick forms based on Sajeon’s basic conjugations.</h2>
+    <p>Choose the word type and speech level to see the basic past, present, and future forms. Verbs also include a speaker-promise form in casual and standard polite speech; adjectives do not.</p>
+    <p><strong>Example:</strong> 먹다 → 먹었어요, 먹어요, 먹을 거예요, 먹을게요 (standard polite verb forms).</p>
+
+    <h2>What this tool does not do</h2>
+    <p>This is a small browser tool, not a dictionary or a complete Korean grammar reference. It checks that the input is a single Hangul dictionary form ending in 다, but cannot confirm the word exists. When Sajeon’s engine lists different forms for different word senses, this tool shows the alternatives with sense labels because it has no dictionary entry to choose one.</p>
+    <p>It covers Sajeon’s free/basic conjugation set, not the app’s full premium collection of endings and constructions. Your text is processed in this browser and is not sent to a server.</p>
+  </section>
+
+  <aside class="related-links" aria-label="Related Korean learning resources">
+    <p>Review the <a href="/notes/colours-and-%E3%85%8E/">Korean ㅎ irregular</a> and <a href="/notes/what-if-it-were-better/">ㅅ irregular</a> lessons.</p>
+    <p>For dictionary lookup and more conjugation detail, see <a href="/portfolio/sajeon/">Sajeon, the Korean dictionary and reader</a>.</p>
+    <p>Continue with the <a href="/learn/korean/">Korean lessons</a>.</p>
+  </aside>
+</ToolPage>
+
+<script>
+  import { getKoreanBasicConjugations } from '../../components/tools/korean-conjugator.js';
+
+  const controls = document.querySelector<HTMLElement>('#korean-controls');
+  const input = document.querySelector<HTMLInputElement>('#korean-input');
+  const status = document.querySelector<HTMLElement>('#korean-status');
+  const resultsSection = document.querySelector<HTMLElement>('#korean-results');
+  const resultsList = document.querySelector<HTMLOListElement>('#korean-results-list');
+  const generate = document.querySelector<HTMLButtonElement>('#generate-korean');
+  const clear = document.querySelector<HTMLButtonElement>('#clear-korean');
+
+  if (controls && input && status && resultsSection && resultsList && generate && clear) {
+    const clearResults = () => {
+      resultsSection.hidden = true;
+      resultsList.replaceChildren();
+      status.textContent = '';
+    };
+
+    const showForms = () => {
+      resultsList.replaceChildren();
+      try {
+        const partOfSpeech = controls.querySelector<HTMLInputElement>('input[name="partOfSpeech"]:checked')?.value;
+        const politeness = controls.querySelector<HTMLInputElement>('input[name="politeness"]:checked')?.value;
+        const results = getKoreanBasicConjugations(input.value, {
+          partOfSpeech,
+          politeness,
+        });
+
+        for (const result of results) {
+          const item = document.createElement('li');
+          item.className = 'result-card';
+          item.lang = 'ko';
+
+          const formLabel = document.createElement('span');
+          formLabel.className = 'form-label';
+          formLabel.textContent = result.formName;
+
+          const pattern = document.createElement('span');
+          pattern.className = 'form-pattern';
+          pattern.textContent = result.pattern;
+
+          const word = document.createElement('strong');
+          word.className = 'form-word';
+          word.textContent = result.conjugatedWord;
+
+          item.append(formLabel, pattern, word);
+
+          if (result.isIrregular) {
+            const rule = document.createElement('span');
+            rule.className = 'rule-note';
+            rule.textContent = result.ruleName;
+            item.append(rule);
+          }
+
+          if (result.senseLabel) {
+            const sense = document.createElement('span');
+            sense.className = 'sense-note';
+            sense.textContent = `Sense: ${result.senseLabel}`;
+            item.append(sense);
+          }
+
+          resultsList.append(item);
+        }
+
+        resultsSection.hidden = false;
+        status.textContent = `${results.length} basic forms generated.`;
+      } catch (error) {
+        resultsSection.hidden = true;
+        status.textContent = error instanceof RangeError
+          ? error.message
+          : 'Unable to generate forms for that input.';
+      }
+    };
+
+    generate.addEventListener('click', showForms);
+    input.addEventListener('input', clearResults);
+    controls.addEventListener('change', clearResults);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        showForms();
+      }
+    });
+
+    clear.addEventListener('click', () => {
+      input.value = '';
+      controls.querySelector<HTMLInputElement>('input[name="partOfSpeech"][value="verb"]')!.checked = true;
+      controls.querySelector<HTMLInputElement>('input[name="politeness"][value="standard"]')!.checked = true;
+      clearResults();
+      input.focus();
+    });
+  }
+</script>
+
+<style>
+  .tool-panel { padding: clamp(18px, 4vw, 30px); border: 1px solid #e6e6e6; border-radius: 14px; background: #fff; }
+  .tool-panel > #korean-controls > label, fieldset legend { display: block; margin: 0 0 7px; color: #222; font-size: .88rem; font-weight: 650; }
+  .field-hint { margin: 0 0 12px; color: #777; font-size: .8rem; line-height: 1.5; }
+  input[type="text"], #korean-input { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #ccc; border-radius: 8px; color: #222; background: #fff; font: 1rem/1.5 "Noto Sans KR", "Inter", sans-serif; }
+  #korean-input:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 22px 0 0; padding: 0; border: 0; }
+  fieldset legend { width: 100%; margin-bottom: 10px; }
+  .choice { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; color: #444; font-size: .88rem; }
+  .choice input { accent-color: #111; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  button { min-height: 42px; padding: 10px 15px; border: 1px solid #bbb; border-radius: 8px; color: #222; background: #fff; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+  button:hover { border-color: #111; }
+  button:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+  .primary-button { border-color: #111; color: #fff; background: #111; }
+  .primary-button:hover { background: #333; }
+  .clear-button { margin-left: auto; }
+  .status { min-height: 1.3em; margin: 12px 0 0; color: #555; font-size: .82rem; }
+  .results { margin-top: 26px; }
+  .results h2 { margin: 0 0 12px; font-size: 1.1rem; }
+  .results-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .result-card { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(100px, 1fr) auto; align-items: baseline; gap: 5px 12px; padding: 14px; border: 1px solid #e6e6e6; border-radius: 9px; }
+  .form-label { color: #222; font-size: .88rem; font-weight: 650; }
+  .form-pattern { color: #777; font-size: .78rem; }
+  .form-word { justify-self: end; color: #111; font-size: 1.2rem; }
+  .rule-note, .sense-note { grid-column: 1 / -1; color: #666; font-size: .75rem; }
+  .tool-guide { margin: 46px 0 0; max-width: 720px; }
+  .tool-guide h2 { margin: 32px 0 10px; font-size: 1.16rem; letter-spacing: -.03em; }
+  .tool-guide h2:first-child { margin-top: 0; }
+  .tool-guide p, .related-links p { color: #666; font-size: .88rem; line-height: 1.7; }
+  .tool-guide p { margin: 0 0 14px; }
+  .related-links { margin-top: 42px; padding-top: 22px; border-top: 1px solid #e6e6e6; }
+  .related-links p { margin: 0 0 10px; }
+  .related-links a { color: #222; text-underline-offset: 3px; }
+  .noscript-note { margin: 0 0 20px; padding: 12px 14px; border: 1px solid #ddd; border-radius: 8px; color: #555; font-size: .85rem; line-height: 1.6; }
+  @media (max-width: 520px) {
+    .actions { gap: 8px; }
+    .actions button { padding-inline: 11px; }
+    .clear-button { margin-left: 0; }
+    .result-card { grid-template-columns: 1fr auto; }
+    .form-pattern { grid-row: 2; }
+  }
+</style>

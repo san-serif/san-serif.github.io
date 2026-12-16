@@ -1,0 +1,109 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Kaku vs Shirabe Jisho: Japanese Dictionary Apps | san serif" description="Compare Kaku and Shirabe Jisho by offline dictionary lookup, Japanese writing tools, kanji search, device support, and optional purchases.">
+  <main class="comparison-page wrapper">
+    <a class="back-link" href="/portfolio/kaku/">← Kaku details</a>
+    <header class="comparison-header">
+      <p class="eyebrow">JAPANESE APP COMPARISON</p>
+      <h1>Kaku vs Shirabe Jisho</h1>
+      <p>Both are free-to-download Japanese reference apps for Apple devices, but their featured workflows differ. Kaku combines an offline dictionary with a writing notebook; Shirabe Jisho focuses on dictionary and kanji lookup with word lists.</p>
+      <p class="checked-date">Product details checked 15 December 2026. Features, compatibility, and local pricing can change.</p>
+    </header>
+
+    <section class="decision-grid" aria-label="Which app may fit your workflow">
+      <article>
+        <h2>Consider Kaku if…</h2>
+        <p>You want to write Japanese in notes with a dictionary nearby, look up conjugated forms, and insert a conjugation while writing.</p>
+      </article>
+      <article>
+        <h2>Consider Shirabe Jisho if…</h2>
+        <p>You mainly want Japanese-English dictionary lookup, kanji handwriting or radical search, example sentences, and word lists.</p>
+      </article>
+    </section>
+
+    <div class="table-scroll" role="region" aria-label="Kaku and Shirabe Jisho feature comparison" tabindex="0">
+      <table>
+        <thead>
+          <tr><th scope="col">What to compare</th><th scope="col">Kaku</th><th scope="col">Shirabe Jisho</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Main workflow</th>
+            <td>Write Japanese notes with an offline dictionary nearby; look up words in conjugated forms.</td>
+            <td>Search Japanese-English and English-Japanese entries, including readings and example sentences.</td>
+          </tr>
+          <tr>
+            <th scope="row">Kanji lookup</th>
+            <td>Search from your writing; Premium can scan printed Japanese into editable notes.</td>
+            <td>Use handwriting recognition, radical search, kanji readings, and stroke-order information.</td>
+          </tr>
+          <tr>
+            <th scope="row">Writing and study</th>
+            <td>Keep notes and insert verb or adjective forms while writing; some writing tools are Premium features.</td>
+            <td>Save word lists; optional Shirabe Extras adds flashcard-content and screen-customization options.</td>
+          </tr>
+          <tr>
+            <th scope="row">Offline use</th>
+            <td>The built-in dictionary supports offline lookups.</td>
+            <td>The App Store listing describes it as an offline dictionary.</td>
+          </tr>
+          <tr>
+            <th scope="row">Devices listed</th>
+            <td>iPhone, iPad, and Mac.</td>
+            <td>iPhone, iPad, and Apple-silicon Mac; the current listing specifies iOS 15.6+ and macOS 12.5+ on M1 or later.</td>
+          </tr>
+          <tr>
+            <th scope="row">Download and upgrades</th>
+            <td>Free download with an optional Premium upgrade.</td>
+            <td>Free download with optional in-app purchases.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="comparison-notes">
+      <h2>How to choose</h2>
+      <p>Choose by the task you want to make easier, not by a universal ranking. Kaku’s product page describes an integrated notebook-and-dictionary workflow; Shirabe Jisho’s App Store listing emphasizes bilingual lookup, handwriting and radical search, example sentences, and word lists. Neither comparison of features establishes which dictionary is more accurate for a particular word or context.</p>
+      <p>Both products are listed for Apple devices. Check each current store page for the latest regional availability, system requirements, and purchase details before downloading.</p>
+    </section>
+
+    <section class="product-links" aria-labelledby="product-links-title">
+      <h2 id="product-links-title">Product pages and sources</h2>
+      <ul>
+        <li><a href="/portfolio/kaku/">Kaku on san serif</a> · <a href="https://apps.apple.com/au/app/kaku-japanese-dictionary/id1515101339" rel="noopener noreferrer">Kaku on the App Store</a></li>
+        <li><a href="https://apps.apple.com/us/app/shirabe-jisho/id1005203380" rel="noopener noreferrer">Shirabe Jisho on the App Store</a></li>
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .comparison-page { max-width: 1000px; padding-bottom: 120px; }
+  .back-link { color: #888; text-decoration: none; font-size: .82rem; font-weight: 600; }
+  .back-link:hover { color: #111; }
+  .comparison-header { max-width: 760px; margin: 42px 0 46px; }
+  .eyebrow { color: #888; font-size: .7rem; font-weight: 700; letter-spacing: .15em; margin: 0 0 18px; }
+  h1 { margin: 0 0 18px; font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.05; letter-spacing: -.065em; }
+  .comparison-header > p:not(.eyebrow) { color: #666; font-size: .96rem; line-height: 1.7; margin: 0 0 12px; }
+  .comparison-header .checked-date { color: #888; font-size: .78rem; }
+  .decision-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .decision-grid article { padding: 22px; border: 1px solid #e6e6e6; border-radius: 12px; }
+  .decision-grid h2, .comparison-notes h2, .product-links h2 { margin: 0 0 10px; font-size: 1.05rem; letter-spacing: -.025em; }
+  .decision-grid p, .comparison-notes p, .product-links li { margin: 0; color: #666; font-size: .86rem; line-height: 1.65; }
+  .table-scroll { overflow-x: auto; border: 1px solid #e6e6e6; border-radius: 12px; }
+  table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; }
+  th, td { padding: 16px; border-bottom: 1px solid #e9e9e9; vertical-align: top; font-size: .82rem; line-height: 1.6; }
+  thead th { color: #222; background: #f7f7f7; font-weight: 700; }
+  tbody th { width: 19%; color: #333; font-weight: 650; }
+  tbody td { width: 40.5%; color: #666; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  .comparison-notes, .product-links { max-width: 760px; margin-top: 40px; }
+  .comparison-notes p + p { margin-top: 12px; }
+  .product-links { padding-top: 24px; border-top: 1px solid #e6e6e6; }
+  .product-links ul { margin: 0; padding-left: 20px; }
+  .product-links li + li { margin-top: 8px; }
+  .product-links a { color: #222; text-underline-offset: 3px; }
+  @media (max-width: 680px) { .decision-grid { grid-template-columns: 1fr; } }
+</style>

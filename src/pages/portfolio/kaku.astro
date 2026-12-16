@@ -4,7 +4,7 @@ import AppPurchaseGuide from '../../components/AppPurchaseGuide.astro';
 import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 ---
 
-<Layout title="Kaku | san serif" description="A Japanese notebook with an offline dictionary, conjugation-aware writing tools, on-device writing review, OCR, note translation and iCloud sync. Ask Kaku about Japanese vocabulary, grammar, conjugations and everyday expressions." image="/images/kaku-poster.jpg">
+<Layout title="Kaku Japanese Dictionary & Writing App | san serif" description="Look up Japanese words, including conjugated forms, in an offline dictionary. Write notes with conjugation help, example sentences and optional translation." image="/images/kaku-poster.jpg">
 	<main class="wrapper">
 
 		<section class="app-hero">
@@ -78,7 +78,9 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 
 		</section>
 
-        <AppPurchaseGuide app="kaku" />
+		<AppPurchaseGuide app="kaku" />
+		<p class="tool-conjugator-link">Want to practise a word form in your browser? Try the <a href="/tools/japanese-conjugator/">Japanese quick conjugator</a>.</p>
+		<p class="comparison-link">Choosing between Japanese dictionary apps? <a href="/compare/kaku-vs-shirabe-jisho/">Compare Kaku with Shirabe Jisho →</a></p>
 	</main>
 </Layout>
 
@@ -230,6 +232,26 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 		line-height: 1.7;
 		max-width: 260px;
 		margin: 0;
+	}
+
+	.comparison-link {
+		max-width: 1080px;
+		margin: -55px auto 80px;
+		padding: 0 20px;
+		color: #666;
+		text-align: center;
+		font-size: 0.86rem;
+	}
+
+	.tool-conjugator-link {
+		margin: 32px 0;
+		color: #555;
+		text-align: center;
+	}
+
+	.tool-conjugator-link a {
+		color: #222;
+		text-underline-offset: 3px;
 	}
 
 	@media (max-width: 900px) {

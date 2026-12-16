@@ -4,7 +4,7 @@ import AppPurchaseGuide from '../../components/AppPurchaseGuide.astro';
 import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 ---
 
-<Layout title="Sajeon | san serif" description="A Korean dictionary and Reader with Ask Sajeon tutoring, contextual AI sentence breakdowns, image OCR, spacing suggestions, conjugations and spaced-repetition flashcards." image="/images/sajeon-poster.jpg">
+<Layout title="Sajeon: Korean Dictionary & Reader | san serif" description="Look up Korean words and conjugated forms, read Korean text with a dictionary, and restore spacing in pasted passages with Sajeon's Reader." image="/images/sajeon-poster.jpg">
 	<main class="wrapper">
 		
 		<section class="app-hero">
@@ -76,6 +76,10 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 			</div>
 
 		</section>
+
+		<aside class="web-conjugator-link">
+			<p>Want to check common forms in your browser? Try the <a href="/tools/korean-conjugator/">Korean basic conjugator</a>, based on Sajeon’s free conjugation set.</p>
+		</aside>
 
         <AppPurchaseGuide app="sajeon" />
 	</main>
@@ -191,6 +195,22 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 		grid-template-columns: repeat(3, 1fr);
 		gap: 60px;
 		margin-bottom: 120px;
+	}
+
+	.web-conjugator-link {
+		margin: -72px 0 72px;
+		text-align: center;
+	}
+
+	.web-conjugator-link p {
+		color: #555;
+		font-size: .95rem;
+		line-height: 1.7;
+	}
+
+	.web-conjugator-link a {
+		color: #222;
+		text-underline-offset: 3px;
 	}
 
 	.detail-card {

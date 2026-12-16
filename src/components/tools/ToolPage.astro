@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Layout title={`${title} | san serif`} description={description}>
+  <main class="tool-page wrapper">
+    <a class="back-link" href="/tools">← All tools</a>
+    <header class="tool-header">
+      <p class="eyebrow">FREE LANGUAGE TOOL</p>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    <slot />
+  </main>
+</Layout>
+
+<style>
+  .tool-page { max-width: 860px; padding-bottom: 120px; }
+  .back-link { color: #888; text-decoration: none; font-size: .82rem; font-weight: 600; }
+  .back-link:hover { color: #111; }
+  .tool-header { margin: 42px 0 42px; max-width: 680px; }
+  .eyebrow { color: #888; font-size: .7rem; font-weight: 700; letter-spacing: .15em; margin: 0 0 18px; }
+  h1 { margin: 0 0 18px; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.065em; }
+  .tool-header > p:last-child { color: #666; font-size: 1rem; line-height: 1.7; margin: 0; }
+  @media (max-width: 600px) { .tool-header { margin: 36px 0; } }
+</style>

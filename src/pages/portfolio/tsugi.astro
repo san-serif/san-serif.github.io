@@ -4,7 +4,7 @@ import AppPurchaseGuide from '../../components/AppPurchaseGuide.astro';
 import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 ---
 
-<Layout title="Tsugi | san serif" description="Learn Japanese through ordered sentence flashcards, with audio, adaptive review, Premium grammar lessons, on-device AI sentence breakdowns and contextual follow-up questions." image="/images/tsugi-poster.jpg">
+<Layout title="Tsugi: Japanese Sentence Flashcards | san serif" description="Learn Japanese with sentence flashcards, native audio and spaced repetition. Premium adds grammar lessons and on-device explanations on supported devices." image="/images/tsugi-poster.jpg">
 	<main class="wrapper">
 
 		<section class="app-hero">
@@ -70,7 +70,8 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 
 		</section>
 
-        <AppPurchaseGuide app="tsugi" />
+		<AppPurchaseGuide app="tsugi" />
+		<p class="tool-conjugator-link">Review common Japanese forms with the free <a href="/tools/japanese-conjugator/">Japanese quick conjugator</a>.</p>
 	</main>
 </Layout>
 
@@ -173,6 +174,17 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 		grid-template-columns: repeat(3, 1fr);
 		gap: 60px;
 		margin-bottom: 120px;
+	}
+
+	.tool-conjugator-link {
+		margin: 32px 0;
+		color: #555;
+		text-align: center;
+	}
+
+	.tool-conjugator-link a {
+		color: #222;
+		text-underline-offset: 3px;
 	}
 
 	.detail-card {

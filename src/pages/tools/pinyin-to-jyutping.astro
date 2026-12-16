@@ -1,0 +1,166 @@
+---
+import ToolPage from '../../components/tools/ToolPage.astro';
+import { pinyinJyutpingPairs } from '../../data/tools/pinyin-jyutping-pairs.js';
+import { getJyutpingSyllables } from '../../components/tools/pinyin-to-jyutping.js';
+---
+
+<ToolPage title="Pinyin to Jyutping Converter" description="Convert 23 supported Mandarin Pinyin words and short phrases to verified Cantonese Jyutping in your browser. Ambiguous and unsupported input is not guessed.">
+  <section class="tool-panel" aria-label="Pinyin to Jyutping converter">
+    <label for="pinyin-input">Mandarin Pinyin</label>
+    <p id="pinyin-help" class="field-hint">Enter a supported word or short phrase. Use tone marks or tone numbers where needed.</p>
+    <input id="pinyin-input" type="text" lang="zh-Latn" autocomplete="off" spellcheck="false" aria-describedby="pinyin-help" placeholder="nǐ hǎo" />
+    <div class="actions">
+      <button id="convert-pinyin" class="primary-button" type="button">Convert to Jyutping</button>
+      <button id="clear-pinyin" class="clear-button" type="button">Clear</button>
+    </div>
+
+    <p id="pinyin-status" class="status" role="status" aria-live="polite"></p>
+    <section id="pinyin-results" class="results" aria-labelledby="result-title" aria-live="polite" hidden>
+      <h2 id="result-title">Cantonese reading</h2>
+      <p id="result-word" class="result-word" lang="zh"></p>
+      <p id="result-pinyin" class="result-pinyin" lang="zh-Latn"></p>
+      <output id="jyutping-output" class="jyutping-output" lang="yue-Latn"></output>
+    </section>
+  </section>
+
+  <noscript><p class="noscript-note">Turn on JavaScript to convert supported entries. The coverage limits, data credits, and Chinese lesson link below are still available.</p></noscript>
+
+  <section class="tool-guide" aria-labelledby="pinyin-guide-title">
+    <h2 id="pinyin-guide-title">A small set of paired readings, not a Chinese dictionary.</h2>
+    <p>This converter covers 23 specific entries. It does not convert arbitrary Chinese words or characters. Pinyin and Jyutping are distinct pronunciation systems, so unknown words cannot be converted by replacing letters.</p>
+    <p>Some tone-less spellings are unique in this limited data and can be converted; when a spelling could correspond to different Cantonese readings, the tool asks for tones or reports ambiguity instead of choosing one.</p>
+
+    <details class="supported-entries">
+      <summary>Show the 23 supported entries</summary>
+      <ul>
+        {pinyinJyutpingPairs.map((pair) => (
+          <li>
+            <span lang="zh">{pair.simplified}</span>
+            <span lang="zh-Latn">{pair.pinyin}</span>
+            <span lang="yue-Latn">{getJyutpingSyllables(pair.jyutping).map((syllable, index) => (
+              <span class="jyutping-syllable">{index > 0 && ' '}{syllable.base}{syllable.tone && <sup>{syllable.tone}</sup>}</span>
+            ))}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
+
+    <h2>Data credits</h2>
+    <p>The word forms and Mandarin Pinyin are adapted from <a href="https://cc-cedict.org/wiki/">CC-CEDICT</a> (CC BY-SA 4.0). Jyutping readings are from <a href="https://cantonese.org/download.html">CC-Canto and CC-CEDICT Cantonese Readings</a> (Pleco Software Inc., CC BY-SA 3.0); only direct word-level readings are included, not character-level fallbacks. This small derived dataset is shared under CC BY-SA 4.0 with these source credits.</p>
+
+    <p>Your text is processed in this browser and is not sent to a server.</p>
+  </section>
+
+  <aside class="related-links" aria-label="Related Chinese learning resources">
+    <p>Try greetings from the <a href="/notes/chinese-hello-and-introductions/">Chinese hello and introductions lesson</a>.</p>
+    <p>Learn more about <a href="/portfolio/yinpin/">Yinpin’s Mandarin and Cantonese study tools</a> or continue with the <a href="/learn/chinese/">Chinese lessons</a>.</p>
+  </aside>
+</ToolPage>
+
+<script>
+  import { convertPinyinToJyutping, getJyutpingSyllables } from '../../components/tools/pinyin-to-jyutping.js';
+
+  const input = document.querySelector<HTMLInputElement>('#pinyin-input');
+  const status = document.querySelector<HTMLElement>('#pinyin-status');
+  const results = document.querySelector<HTMLElement>('#pinyin-results');
+  const resultWord = document.querySelector<HTMLElement>('#result-word');
+  const resultPinyin = document.querySelector<HTMLElement>('#result-pinyin');
+  const jyutping = document.querySelector<HTMLOutputElement>('#jyutping-output');
+  const convert = document.querySelector<HTMLButtonElement>('#convert-pinyin');
+  const clear = document.querySelector<HTMLButtonElement>('#clear-pinyin');
+
+  if (input && status && results && resultWord && resultPinyin && jyutping && convert && clear) {
+    const clearResult = () => {
+      results.hidden = true;
+      resultWord.textContent = '';
+      resultPinyin.textContent = '';
+      jyutping.replaceChildren();
+      status.textContent = '';
+    };
+
+    const showJyutping = (value: string) => {
+      jyutping.replaceChildren();
+      getJyutpingSyllables(value).forEach(({ base, tone }, index) => {
+        if (index > 0) jyutping.append(document.createTextNode(' '));
+        jyutping.append(document.createTextNode(base));
+        if (tone) {
+          const superscript = document.createElement('sup');
+          superscript.textContent = tone;
+          superscript.setAttribute('aria-label', `tone ${tone}`);
+          jyutping.append(superscript);
+        }
+      });
+    };
+
+    const showConversion = () => {
+      const conversion = convertPinyinToJyutping(input.value);
+      if (conversion.status !== 'converted') {
+        results.hidden = true;
+        status.textContent = conversion.message;
+        return;
+      }
+
+      resultWord.textContent = `${conversion.simplified} / ${conversion.traditional}`;
+      resultPinyin.textContent = conversion.pinyin;
+      showJyutping(conversion.jyutping);
+      results.hidden = false;
+      status.textContent = 'Verified paired reading found.';
+    };
+
+    convert.addEventListener('click', showConversion);
+    input.addEventListener('input', clearResult);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        showConversion();
+      }
+    });
+    clear.addEventListener('click', () => {
+      input.value = '';
+      clearResult();
+      input.focus();
+    });
+  }
+</script>
+
+<style>
+  .tool-panel { padding: clamp(18px, 4vw, 30px); border: 1px solid #e6e6e6; border-radius: 14px; background: #fff; }
+  .tool-panel > label { display: block; margin: 0 0 7px; color: #222; font-size: .88rem; font-weight: 650; }
+  .field-hint { margin: 0 0 12px; color: #777; font-size: .8rem; line-height: 1.5; }
+  #pinyin-input { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #ccc; border-radius: 8px; color: #222; background: #fff; font: 1rem/1.5 "Inter", sans-serif; }
+  #pinyin-input:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  button { min-height: 42px; padding: 10px 15px; border: 1px solid #bbb; border-radius: 8px; color: #222; background: #fff; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+  button:hover { border-color: #111; }
+  button:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+  .primary-button { border-color: #111; color: #fff; background: #111; }
+  .primary-button:hover { background: #333; }
+  .clear-button { margin-left: auto; }
+  .status { min-height: 1.3em; margin: 12px 0 0; color: #555; font-size: .82rem; }
+  .results { margin-top: 24px; padding: 18px; border: 1px solid #e6e6e6; border-radius: 10px; }
+  .results h2 { margin: 0 0 14px; font-size: 1rem; }
+  .result-word, .result-pinyin { margin: 0 0 6px; color: #666; font-size: .82rem; }
+  .jyutping-output { display: block; margin-top: 8px; color: #111; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 650; letter-spacing: .01em; }
+  .jyutping-output sup, .supported-entries li span:nth-child(3) sup { margin-left: 1px; font-size: .62em; line-height: 0; vertical-align: super; }
+  .tool-guide { margin: 46px 0 0; max-width: 720px; }
+  .tool-guide h2 { margin: 32px 0 10px; font-size: 1.16rem; letter-spacing: -.03em; }
+  .tool-guide h2:first-child { margin-top: 0; }
+  .tool-guide p, .related-links p { color: #666; font-size: .88rem; line-height: 1.7; }
+  .tool-guide p { margin: 0 0 14px; }
+  .tool-guide a, .related-links a { color: #222; text-underline-offset: 3px; }
+  .supported-entries { margin-top: 26px; border-top: 1px solid #e6e6e6; border-bottom: 1px solid #e6e6e6; }
+  .supported-entries summary { padding: 14px 0; color: #333; font-size: .86rem; font-weight: 600; cursor: pointer; }
+  .supported-entries ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 24px; margin: 0; padding: 0 0 16px; list-style: none; }
+  .supported-entries li { display: grid; grid-template-columns: 58px 1fr; gap: 3px 8px; padding: 9px 0; border-top: 1px solid #f0f0f0; font-size: .76rem; }
+  .supported-entries li span:first-child { grid-row: span 2; align-self: center; color: #333; font-size: .88rem; }
+  .supported-entries li span:nth-child(2) { color: #777; }
+  .supported-entries li span:nth-child(3) { color: #222; font-weight: 600; }
+  .related-links { margin-top: 42px; padding-top: 22px; border-top: 1px solid #e6e6e6; }
+  .related-links p { margin: 0 0 10px; }
+  .noscript-note { margin: 0 0 20px; padding: 12px 14px; border: 1px solid #ddd; border-radius: 8px; color: #555; font-size: .85rem; line-height: 1.6; }
+  @media (max-width: 520px) {
+    .actions { gap: 8px; }
+    .actions button { padding-inline: 11px; }
+    .clear-button { margin-left: 0; }
+  }
+</style>

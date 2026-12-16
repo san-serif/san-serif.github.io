@@ -1,0 +1,106 @@
+---
+import ToolPage from '../../components/tools/ToolPage.astro';
+---
+
+<ToolPage title="Japanese Kana and Romaji Converter" description="Convert Japanese text between hiragana and katakana, or into Hepburn-style romaji in your browser. Kanji and other characters stay as entered.">
+  <section class="tool-panel" aria-label="Kana converter">
+    <label for="kana-input">Japanese text</label>
+    <p id="kana-help" class="field-hint">Type or paste text, then choose hiragana, katakana, or romaji output.</p>
+    <textarea id="kana-input" lang="ja" rows="6" spellcheck="false" aria-describedby="kana-help" placeholder="きょうはいい天気です。カタカナもあります。"></textarea>
+
+    <div class="actions">
+      <button id="to-katakana" class="primary-button" type="button">Convert to katakana</button>
+      <button id="to-hiragana" type="button">Convert to hiragana</button>
+      <button id="to-romaji" type="button">Convert to romaji</button>
+      <button id="clear-kana" class="clear-button" type="button">Clear</button>
+    </div>
+
+    <label for="kana-output">Converted text</label>
+    <textarea id="kana-output" lang="ja" rows="6" readonly aria-live="polite"></textarea>
+    <p id="kana-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <noscript><p class="noscript-note">Turn on JavaScript in your browser to use the converter. The guidance and Japanese lesson links below are still available.</p></noscript>
+
+  <section class="tool-guide" aria-labelledby="tool-guide-title">
+    <h2 id="tool-guide-title">Convert kana without changing the rest of your text.</h2>
+    <p>Choose hiragana, katakana, or Hepburn-style romaji as the output. Romaji is generated from kana only; kanji, Latin letters, numbers, punctuation, spaces, and line breaks stay as entered. Long vowels use macrons where indicated by the kana spelling.</p>
+    <p><strong>Example:</strong> きょうはいい天気です。 → キョウハイイ天気デス。 / kyōhaī天気desu。</p>
+
+    <h2>What this converter does not do</h2>
+    <p>It does not look up kanji readings, add furigana, convert romaji input back into kana, or change half-width katakana. The long-vowel mark ー is rendered as a macron when it follows a romanized vowel.</p>
+  </section>
+
+  <aside class="related-links" aria-label="Related Japanese learning resources">
+    <p>Looking up a word or verb form? <a href="/portfolio/kaku/">Kaku’s offline Japanese dictionary and writing tools</a> can help.</p>
+    <p>Continue with the <a href="/learn/japanese/">free Japanese lessons</a>.</p>
+  </aside>
+</ToolPage>
+
+<script>
+  import { convertKana } from '../../components/tools/kana-converter.js';
+
+  type KanaTarget = 'hiragana' | 'katakana' | 'romaji';
+  const input = document.querySelector<HTMLTextAreaElement>('#kana-input');
+  const output = document.querySelector<HTMLTextAreaElement>('#kana-output');
+  const status = document.querySelector<HTMLElement>('#kana-status');
+  const toKatakana = document.querySelector<HTMLButtonElement>('#to-katakana');
+  const toHiragana = document.querySelector<HTMLButtonElement>('#to-hiragana');
+  const toRomaji = document.querySelector<HTMLButtonElement>('#to-romaji');
+  const clear = document.querySelector<HTMLButtonElement>('#clear-kana');
+
+  if (input && output && status && toKatakana && toHiragana && toRomaji && clear) {
+    const convert = (target: KanaTarget) => {
+      if (!input.value) {
+        output.value = '';
+        status.textContent = 'Enter Japanese text to convert.';
+        return;
+      }
+
+      output.value = convertKana(input.value, target);
+      output.lang = target === 'romaji' ? 'ja-Latn' : 'ja';
+      status.textContent = `Converted to ${target}.`;
+    };
+
+    toKatakana.addEventListener('click', () => convert('katakana'));
+    toHiragana.addEventListener('click', () => convert('hiragana'));
+    toRomaji.addEventListener('click', () => convert('romaji'));
+    clear.addEventListener('click', () => {
+      input.value = '';
+      output.value = '';
+      status.textContent = '';
+      input.focus();
+    });
+    input.addEventListener('input', () => {
+      output.value = '';
+      status.textContent = '';
+    });
+  }
+</script>
+
+<style>
+  .tool-panel { padding: clamp(18px, 4vw, 30px); border: 1px solid #e6e6e6; border-radius: 14px; background: #fff; }
+  .tool-panel label { display: block; margin: 0 0 7px; color: #222; font-size: .88rem; font-weight: 650; }
+  .field-hint { margin: 0 0 12px; color: #777; font-size: .8rem; line-height: 1.5; }
+  textarea { display: block; width: 100%; min-height: 132px; padding: 14px; border: 1px solid #ccc; border-radius: 8px; color: #222; background: #fff; font: 1rem/1.7 "Noto Sans JP", "Inter", sans-serif; resize: vertical; }
+  textarea:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  textarea[readonly] { margin-top: 24px; background: #fafafa; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  button { min-height: 42px; padding: 10px 15px; border: 1px solid #bbb; border-radius: 8px; color: #222; background: #fff; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+  button:hover { border-color: #111; }
+  button:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+  .primary-button { border-color: #111; color: #fff; background: #111; }
+  .primary-button:hover { background: #333; }
+  .clear-button { margin-left: auto; }
+  .status { min-height: 1.3em; margin: 8px 0 0; color: #555; font-size: .78rem; }
+  .tool-guide { margin: 46px 0 0; max-width: 720px; }
+  .tool-guide h2 { margin: 32px 0 10px; font-size: 1.16rem; letter-spacing: -.03em; }
+  .tool-guide h2:first-child { margin-top: 0; }
+  .tool-guide p, .related-links p { color: #666; font-size: .88rem; line-height: 1.7; }
+  .tool-guide p { margin: 0 0 14px; }
+  .related-links { margin-top: 42px; padding-top: 22px; border-top: 1px solid #e6e6e6; }
+  .related-links p { margin: 0 0 10px; }
+  .related-links a { color: #222; text-underline-offset: 3px; }
+  .noscript-note { margin: 0 0 20px; padding: 12px 14px; border: 1px solid #ddd; border-radius: 8px; color: #555; font-size: .85rem; line-height: 1.6; }
+  @media (max-width: 520px) { .actions { gap: 8px; } .actions button { padding-inline: 11px; } .clear-button { margin-left: 0; } }
+</style>

@@ -26,12 +26,12 @@ const { hasJyutping = true } = Astro.props;
     </div>
   </div>
 
-  {hasJyutping && <div class="toggle-group" role="group" aria-label="Pronunciation and romanization">
+  <div class="toggle-group" role="group" aria-label="Pronunciation and romanization">
     <div class="segmented-control" id="rom-picker">
       <button class="segment active" data-mode="pinyin" aria-pressed="true" onclick="setRomMode('pinyin', this)" title="Pinyin">Pinyin</button>
-      <button class="segment" data-mode="jyutping" aria-pressed="false" onclick="setRomMode('jyutping', this)" title="Jyutping">Jyutping</button>
+      {hasJyutping && <button class="segment" data-mode="jyutping" aria-pressed="false" onclick="setRomMode('jyutping', this)" title="Jyutping">Jyutping</button>}
     </div>
-  </div>}
+  </div>
 </div>
 
 <script is:inline>

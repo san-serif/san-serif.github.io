@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Free Language Tools | san serif" description="Use free, browser-based language tools for Japanese, Korean, and Chinese study, including quick conjugators and a limited Pinyin-to-Jyutping converter.">
+  <main class="tools-page wrapper">
+    <header class="tools-header">
+      <p class="eyebrow">FREE LANGUAGE TOOLS</p>
+      <h1>Small tools for language study.</h1>
+      <p>Use these browser-based helpers alongside the lessons. Your text stays in your browser.</p>
+    </header>
+
+    <section class="tool-list" aria-label="Available tools">
+      <a class="tool-card" href="/tools/korean-conjugator/">
+        <span class="tool-language">KOREAN</span>
+        <h2>Korean verb and adjective conjugator</h2>
+        <p>See common forms across casual, standard-polite, and formal speech levels, based on Sajeon’s free basic conjugations.</p>
+        <span class="tool-link">Open the conjugator <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="tool-card" href="/tools/japanese-conjugator/">
+        <span class="tool-language">JAPANESE</span>
+        <h2>Japanese verb and adjective conjugator</h2>
+        <p>Explore common plain and polite forms based on the inspected TokeiTango, Kaku, and Tsugi conjugators.</p>
+        <span class="tool-link">Open the conjugator <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="tool-card" href="/tools/pinyin-to-jyutping/">
+        <span class="tool-language">CHINESE</span>
+        <h2>Pinyin to Jyutping converter</h2>
+        <p>Convert a small set of verified Mandarin Pinyin words and phrases to Cantonese Jyutping; ambiguous inputs are not guessed.</p>
+        <span class="tool-link">Open the converter <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="tool-card" href="/tools/kana-converter/">
+        <span class="tool-language">JAPANESE</span>
+        <h2>Japanese kana and romaji converter</h2>
+        <p>Convert between hiragana and katakana, or see Hepburn-style romaji for kana. Kanji readings are not guessed.</p>
+        <span class="tool-link">Open the converter <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .tools-page { max-width: 860px; padding-bottom: 120px; }
+  .tools-header { margin: 12px 0 56px; max-width: 680px; }
+  .eyebrow { color: #888; font-size: .7rem; font-weight: 700; letter-spacing: .15em; margin: 0 0 18px; }
+  h1 { margin: 0 0 18px; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.065em; }
+  .tools-header > p:last-child { color: #666; font-size: 1rem; line-height: 1.7; margin: 0; }
+  .tool-list { border-top: 1px solid #e6e6e6; }
+  .tool-card { display: block; padding: 26px 8px; border-bottom: 1px solid #e6e6e6; color: #111; text-decoration: none; transition: background .2s; }
+  .tool-card:hover { background: #fafafa; }
+  .tool-card:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
+  .tool-language { color: #888; font-size: .68rem; font-weight: 700; letter-spacing: .14em; }
+  h2 { margin: 10px 0; font-size: 1.3rem; letter-spacing: -.035em; }
+  .tool-card p { margin: 0 0 16px; max-width: 620px; color: #666; font-size: .9rem; line-height: 1.6; }
+  .tool-link { display: inline-flex; gap: 8px; align-items: center; font-size: .82rem; font-weight: 650; }
+</style>

@@ -27,7 +27,7 @@ const courses = [
       <span aria-hidden="true">→</span>
     </a>
 
-    <p class="library-link"><a href="/notes">Search all lessons by grammar, word or example →</a></p>
+    <p class="library-link"><a href="/notes">Search all lessons by grammar, word or example →</a><span aria-hidden="true"> · </span><a href="/tools">Explore free language tools →</a></p>
     <section class="course-list" aria-label="Languages">
       {courses.map(course => {
         const sequence = courseSequence(notes, course.key);

@@ -4,7 +4,7 @@ import AppPurchaseGuide from '../../components/AppPurchaseGuide.astro';
 import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 ---
 
-<Layout title="Yinpin | san serif" description="Learn Chinese through Pinyin and Jyutping, with HSK flashcards, on-device AI sentence breakdowns, Mandarin conversation practice, dictionary lookup and iCloud sync." image="/images/yinpin-poster.jpg">
+<Layout title="Yinpin: Mandarin & Cantonese Flashcards | san serif" description="Study Chinese with HSK flashcards, Pinyin or Jyutping, example sentences and simplified or traditional characters." image="/images/yinpin-poster.jpg">
 	<main class="wrapper">
 
 		<section class="app-hero">
@@ -78,7 +78,8 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 
 		</section>
 
-        <AppPurchaseGuide app="yinpin" />
+		<AppPurchaseGuide app="yinpin" />
+		<p class="tool-romanization-link">Compare a few supported Mandarin readings with Cantonese in the <a href="/tools/pinyin-to-jyutping/">Pinyin-to-Jyutping converter</a>.</p>
 	</main>
 </Layout>
 
@@ -181,6 +182,17 @@ import AppPurchaseSummary from '../../components/AppPurchaseSummary.astro';
 		grid-template-columns: repeat(4, 1fr);
 		gap: 60px;
 		margin-bottom: 120px;
+	}
+
+	.tool-romanization-link {
+		margin: 32px 0;
+		color: #555;
+		text-align: center;
+	}
+
+	.tool-romanization-link a {
+		color: #222;
+		text-underline-offset: 3px;
 	}
 
 	.detail-card {

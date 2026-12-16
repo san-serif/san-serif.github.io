@@ -1,0 +1,216 @@
+---
+import ToolPage from '../../components/tools/ToolPage.astro';
+---
+
+<ToolPage title="Japanese Quick Conjugator" description="Generate a focused set of common Japanese verb and adjective forms in your browser, based on the inspected TokeiTango, Kaku, and Tsugi conjugators.">
+  <section class="tool-panel" aria-label="Japanese quick conjugator">
+    <div id="japanese-controls" role="group" aria-label="Japanese conjugator controls">
+      <label for="japanese-input">Japanese dictionary form</label>
+      <p id="japanese-help" class="field-hint">Enter a verb or adjective. Add the hiragana reading if the word contains kanji.</p>
+      <input id="japanese-input" type="text" lang="ja" autocomplete="off" spellcheck="false" aria-describedby="japanese-help" placeholder="食べる" required />
+
+      <label for="japanese-reading">Hiragana reading</label>
+      <p id="reading-help" class="field-hint">Required for kanji; leave blank when the word is already in hiragana.</p>
+      <input id="japanese-reading" type="text" lang="ja" autocomplete="off" spellcheck="false" aria-describedby="reading-help" placeholder="たべる" />
+
+      <fieldset>
+        <legend>Word type</legend>
+        <label class="choice"><input type="radio" name="partOfSpeech" value="verb" checked /> Verb</label>
+        <label class="choice"><input type="radio" name="partOfSpeech" value="i-adjective" /> い-adjective</label>
+        <label class="choice"><input type="radio" name="partOfSpeech" value="na-adjective" /> な-adjective</label>
+      </fieldset>
+
+      <div id="verb-class-control">
+        <label for="verb-class">Verb class</label>
+        <select id="verb-class" name="verbClass" aria-describedby="verb-class-help">
+          <option value="auto">Automatic detection</option>
+          <option value="godan">Godan (五段)</option>
+          <option value="ichidan">Ichidan (一段)</option>
+          <option value="suru">する verb / verbal noun</option>
+          <option value="kuru">くる verb</option>
+        </select>
+        <p id="verb-class-help" class="field-hint">Automatic detection can be uncertain for some る-verbs; select a class yourself when you know it.</p>
+      </div>
+
+      <div class="actions">
+        <button id="generate-japanese" class="primary-button" type="button">Show common forms</button>
+        <button id="clear-japanese" class="clear-button" type="button">Clear</button>
+      </div>
+    </div>
+
+    <p id="japanese-status" class="status" role="status" aria-live="polite"></p>
+    <section id="japanese-results" class="results" aria-label="Generated Japanese forms" hidden></section>
+  </section>
+
+  <noscript><p class="noscript-note">Turn on JavaScript to generate forms. The examples, limitations, and Japanese lesson links below are still available.</p></noscript>
+
+  <section class="tool-guide" aria-labelledby="japanese-guide-title">
+    <h2 id="japanese-guide-title">A quick set of common forms, not a full reference.</h2>
+    <p>For verbs, the tool shows plain and polite past, te, and negative forms. For adjectives, it also shows a conditional form. It makes a best-effort verb-class guess and lets you choose a class when you know it.</p>
+    <p><strong>Examples:</strong> 行く → 行った / 行って; 高い → 高いです; ある → ない / なかった.</p>
+
+    <h2>What this tool does not do</h2>
+    <p>This is not a dictionary and cannot confirm that a word or reading is correct. If you enter kanji, the hiragana reading is supplied by you and is not checked against a dictionary. Some る-verbs can be godan or ichidan, so verify the class or choose it manually.</p>
+    <p>The tool only shows a small set of common conjugations; it omits the app’s wider grammar patterns, voice changes, commands, and other forms. Your text is processed in this browser and is not sent to a server.</p>
+  </section>
+
+  <aside class="related-links" aria-label="Related Japanese learning resources">
+    <p>See how dictionary and past forms work in the <a href="/notes/before-and-after/">前に・あとで lesson</a>.</p>
+    <p>For dictionary lookup and inserted forms, see <a href="/portfolio/kaku/">Kaku</a>; for sentence-based study, see <a href="/portfolio/tsugi/">Tsugi</a>.</p>
+    <p>Continue with the <a href="/learn/japanese/">Japanese lessons</a> or try the <a href="/tools/kana-converter/">kana converter</a>.</p>
+  </aside>
+</ToolPage>
+
+<script>
+  import { getJapaneseQuickConjugations } from '../../components/tools/japanese-conjugator.js';
+
+  const controls = document.querySelector<HTMLElement>('#japanese-controls');
+  const input = document.querySelector<HTMLInputElement>('#japanese-input');
+  const reading = document.querySelector<HTMLInputElement>('#japanese-reading');
+  const verbClass = document.querySelector<HTMLSelectElement>('#verb-class');
+  const verbClassControl = document.querySelector<HTMLElement>('#verb-class-control');
+  const status = document.querySelector<HTMLElement>('#japanese-status');
+  const results = document.querySelector<HTMLElement>('#japanese-results');
+  const generate = document.querySelector<HTMLButtonElement>('#generate-japanese');
+  const clear = document.querySelector<HTMLButtonElement>('#clear-japanese');
+
+  if (controls && input && reading && verbClass && verbClassControl && status && results && generate && clear) {
+    const clearResults = () => {
+      results.hidden = true;
+      results.replaceChildren();
+      status.textContent = '';
+    };
+
+    const updateWordType = () => {
+      const partOfSpeech = controls.querySelector<HTMLInputElement>('input[name="partOfSpeech"]:checked')?.value;
+      const isVerb = partOfSpeech === 'verb';
+      verbClassControl.hidden = !isVerb;
+      verbClass.disabled = !isVerb;
+    };
+
+    const showForms = () => {
+      results.replaceChildren();
+      try {
+        const partOfSpeech = controls.querySelector<HTMLInputElement>('input[name="partOfSpeech"]:checked')?.value;
+        const conjugation = getJapaneseQuickConjugations(input.value, {
+          reading: reading.value,
+          partOfSpeech,
+          verbClass: verbClass.value,
+        });
+        let count = 0;
+
+        for (const group of conjugation.groups) {
+          const section = document.createElement('section');
+          section.className = 'result-group';
+          const heading = document.createElement('h3');
+          heading.textContent = group.name;
+          const list = document.createElement('ul');
+          list.className = 'results-list';
+
+          for (const form of group.rows) {
+            count += 1;
+            const item = document.createElement('li');
+            item.className = 'result-card';
+            item.lang = 'ja';
+            const label = document.createElement('span');
+            label.className = 'form-label';
+            label.textContent = form.title;
+            const word = document.createElement('strong');
+            word.className = 'form-word';
+            word.textContent = form.text;
+            item.append(label, word);
+            if (form.reading !== form.text) {
+              const readingNote = document.createElement('span');
+              readingNote.className = 'form-reading';
+              readingNote.lang = 'ja';
+              readingNote.textContent = `Kana reading: ${form.reading}`;
+              item.append(readingNote);
+            }
+            list.append(item);
+          }
+
+          section.append(heading, list);
+          results.append(section);
+        }
+
+        results.hidden = false;
+        status.textContent = `${count} common forms generated (${conjugation.wordClass}).`;
+      } catch (error) {
+        results.hidden = true;
+        status.textContent = error instanceof RangeError
+          ? error.message
+          : 'Unable to generate forms for that input.';
+      }
+    };
+
+    updateWordType();
+    controls.addEventListener('change', () => {
+      updateWordType();
+      clearResults();
+    });
+    generate.addEventListener('click', showForms);
+    input.addEventListener('input', clearResults);
+    reading.addEventListener('input', clearResults);
+    for (const field of [input, reading]) {
+      field.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.isComposing) {
+          event.preventDefault();
+          showForms();
+        }
+      });
+    }
+    clear.addEventListener('click', () => {
+      input.value = '';
+      reading.value = '';
+      verbClass.value = 'auto';
+      controls.querySelector<HTMLInputElement>('input[name="partOfSpeech"][value="verb"]')!.checked = true;
+      updateWordType();
+      clearResults();
+      input.focus();
+    });
+  }
+</script>
+
+<style>
+  .tool-panel { padding: clamp(18px, 4vw, 30px); border: 1px solid #e6e6e6; border-radius: 14px; background: #fff; }
+  .tool-panel > #japanese-controls > label, fieldset legend { display: block; margin: 0 0 7px; color: #222; font-size: .88rem; font-weight: 650; }
+  .field-hint { margin: 0 0 12px; color: #777; font-size: .8rem; line-height: 1.5; }
+  input[type="text"], select { display: block; width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid #ccc; border-radius: 8px; color: #222; background: #fff; font: 1rem/1.5 "Noto Sans JP", "Inter", sans-serif; }
+  input:focus-visible, select:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  #japanese-reading { margin-top: 20px; }
+  #verb-class-control { margin-top: 20px; }
+  #verb-class-control > label { display: block; margin-bottom: 7px; font-size: .88rem; font-weight: 650; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 22px 0 0; padding: 0; border: 0; }
+  fieldset legend { width: 100%; margin-bottom: 10px; }
+  .choice { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; color: #444; font-size: .88rem; }
+  .choice input { accent-color: #111; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  button { min-height: 42px; padding: 10px 15px; border: 1px solid #bbb; border-radius: 8px; color: #222; background: #fff; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+  button:hover { border-color: #111; }
+  button:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+  .primary-button { border-color: #111; color: #fff; background: #111; }
+  .primary-button:hover { background: #333; }
+  .clear-button { margin-left: auto; }
+  .status { min-height: 1.3em; margin: 12px 0 0; color: #555; font-size: .82rem; }
+  .results { display: grid; gap: 22px; margin-top: 26px; }
+  .result-group h3 { margin: 0 0 10px; font-size: 1rem; }
+  .results-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .result-card { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 7px; padding: 14px 16px; border: 1px solid #e6e6e6; border-radius: 8px; }
+  .form-label { color: #555; font-size: .82rem; }
+  .form-word { justify-self: start; color: #111; font-size: 1.2rem; line-height: 1.45; }
+  .form-reading { justify-self: start; color: #777; font-size: .8rem; line-height: 1.5; }
+  .tool-guide { margin: 46px 0 0; max-width: 720px; }
+  .tool-guide h2 { margin: 32px 0 10px; font-size: 1.16rem; letter-spacing: -.03em; }
+  .tool-guide h2:first-child { margin-top: 0; }
+  .tool-guide p, .related-links p { color: #666; font-size: .88rem; line-height: 1.7; }
+  .tool-guide p { margin: 0 0 14px; }
+  .related-links { margin-top: 42px; padding-top: 22px; border-top: 1px solid #e6e6e6; }
+  .related-links p { margin: 0 0 10px; }
+  .related-links a { color: #222; text-underline-offset: 3px; }
+  .noscript-note { margin: 0 0 20px; padding: 12px 14px; border: 1px solid #ddd; border-radius: 8px; color: #555; font-size: .85rem; line-height: 1.6; }
+  @media (max-width: 520px) {
+    .actions { gap: 8px; }
+    .actions button { padding-inline: 11px; }
+    .clear-button { margin-left: 0; }
+  }
+</style>
