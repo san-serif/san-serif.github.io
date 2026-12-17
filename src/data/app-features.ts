@@ -1,6 +1,6 @@
 import type { AppSlug } from './app-details';
 
-type Feature = { title: string; description: string; access: 'Free' | 'Premium' | 'Included'; source: string };
+type Feature = { title: string; description: string; access: 'Free' | 'Premium' | 'Included'; source?: string; image?: string; imageAlt?: string };
 
 // Source paths are relative to each app's sibling repository. Feature access
 // follows the actual UI gates, rather than sale messages or App Store copy.
@@ -10,6 +10,7 @@ export const appFeatures = {
     { title: 'Recognise words in their conjugated forms', description: 'Look up the form you found in a sentence, then follow it back to its dictionary entry. You do not have to know the plain form before you search.', access: 'Free', source: 'Kaku/JapaneseDeinflector.swift; Kaku/JMDictService.swift' },
     { title: 'Insert the form your sentence needs', description: 'Open a verb or adjective’s conjugations and grammar patterns, then tap a form to insert it directly into your note. Copy it or hear it spoken before you use it.', access: 'Premium', source: 'Kaku/DictionarySheetView.swift: formRow, conjugations, grammar' },
     { title: 'Review your own Japanese', description: 'Get on-device grammar and wording suggestions for a selected passage. Compare the original with each proposed change, read the explanation, and apply only the suggestions you choose.', access: 'Premium', source: 'Kaku/JapaneseReviewSheet.swift; Kaku/JapaneseReviewService.swift; Kaku/NoteDetailView.swift: onReview' },
+    { title: 'Ask Kaku', description: 'On supported devices, ask about Japanese vocabulary, grammar, conjugations, translations and everyday expressions to get clear explanations and useful follow-up questions.', access: 'Premium', image: '/images/codex-projects/kaku-listening.webp', imageAlt: 'Kaku’s ink mascot in its listening illustration.' },
     { title: 'Translate a selection or the whole note', description: 'Check a phrase while you write, or translate the complete note into your chosen language. Dictionary meanings and examples can be translated too.', access: 'Premium', source: 'Kaku/NoteDetailView.swift: onTranslate, startTranslation; Kaku/DictionarySheetView.swift: startDictionaryTranslation' },
     { title: 'Turn printed Japanese into editable notes', description: 'Scan text with your camera and bring the recognised Japanese into your notebook for lookup, listening and review. Camera scanning is available on iPhone and iPad.', access: 'Premium', source: 'Kaku/NoteDetailView.swift: showingCamera; Kaku/OCRService.swift' },
     { title: 'Read along with your own writing', description: 'Play the entire note or speak just the selected text. Follow the spoken passage with highlighting, and choose a Japanese system voice in Settings.', access: 'Free', source: 'Kaku/NoteDetailView.swift: onSpeak, Read aloud; Kaku/SpeechManager.swift; Kaku/SettingsView.swift' },
@@ -46,7 +47,7 @@ export const appFeatures = {
     { title: 'Understand the sentence word by word', description: 'Break an example into words and grammar patterns, with readings and meanings you can inspect. Supported devices add on-device AI explanations to help connect the pieces.', access: 'Premium', source: 'Yinpin/FlashcardSessionView.swift: presentBreakdown; Yinpin/SentenceBreakdownView.swift' },
     { title: 'Meet grammar in the middle of practice', description: 'Turn on short lessons for grammar patterns as you encounter them during review. Learn the construction in the same context as the vocabulary.', access: 'Premium', source: 'Yinpin/FlashcardSessionView.swift: presentFirstGrammarLessonIfNeeded; Yinpin/GrammarLessonSheet.swift' },
     { title: 'Translate cards and Xiao Yin’s replies', description: 'Premium translates card definitions and Xiao Yin’s replies into your chosen language.', access: 'Premium', source: 'Yinpin/FlashcardSessionView.swift: startDefinitionTranslation; Yinpin/TalkView.swift: requestMeaning' },
-    { title: 'Practise Mandarin with 小音', description: 'Chat by text or voice, with Pinyin, spoken replies and suggested rewrites.', access: 'Premium', source: 'Yinpin/TalkView.swift: AppleTalkGenerator, MandarinSpeechCapture, turnView; Yinpin/MainTabView.swift' },
+    { title: 'Talk with Xiao Yin', description: 'Practise Mandarin with guided conversation: type or dictate replies, check the on-device transcript, and study responses with Pinyin, audio and translations.', access: 'Premium', source: 'Yinpin/TalkView.swift: AppleTalkGenerator, MandarinSpeechCapture, turnView; Yinpin/MainTabView.swift' },
     { title: 'Follow progress across HSK levels', description: 'See which words are new, in review or mastered within each level. Keep your progress and review history across devices with iCloud sync, and choose additional card themes.', access: 'Premium', source: 'Yinpin/StatsDashboardView.swift; Yinpin/CloudKitSyncService.swift; Yinpin/SettingsView.swift' },
   ],
   tokeitango: [

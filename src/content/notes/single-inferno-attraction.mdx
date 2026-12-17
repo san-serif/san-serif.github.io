@@ -7,67 +7,70 @@ category: ["KOREAN", "CULTURE"]
 thumbnail: "/images/exit-protocol.JPG"
 ---
 
-export const sajeonPhrase = (q) => `sajeon://reader?q=${encodeURIComponent(q)}`;
+import KoreanLessonHead from '../../components/korean/KoreanLessonHead.astro';
+import KoreanInlinePhrase from '../../components/korean/KoreanInlinePhrase.astro';
+
+<KoreanLessonHead showLevelPicker={false} />
 
 Single's Inferno isn't just a reality show; it is a concentrated look at Korean social dynamics. For a language learner, the show provides a clear view of how specific phrases and speech levels dictate attraction, authority, and group consensus.
 
-### The Pre-Game: <span lang="ko">화이팅!</span>
-Before any challenge or date, you hear the universal cry of **<a lang="ko" href={sajeonPhrase("화이팅!")}>화이팅!</a>** (*hwaiting!*). Derived from the English "fighting" it has been re-indexed in Korean to mean "you have got this" or "good luck." On the island, it functions as a social glue to reduce tension before high-stakes physical or romantic competition.
+### The Pre-Game: <KoreanInlinePhrase korean="화이팅!" rom="hwaiting!" />
+Before any challenge or date, you hear the universal cry of **<KoreanInlinePhrase korean="화이팅!" rom="hwaiting!" />**. Derived from the English "fighting" it has been re-indexed in Korean to mean "you have got this" or "good luck." On the island, it functions as a social glue to reduce tension before high-stakes physical or romantic competition.
 
-### The Ideal Type (<span lang="ko">이상형</span>)
-The most common question on the island is about one's **<a lang="ko" href={sajeonPhrase("이상형")}>이상형</a>** (*isanghyeong*).
-* **<a lang="ko" href={sajeonPhrase("이상")}>이상</a>** (ideal) + **<a lang="ko" href={sajeonPhrase("형")}>형</a>** (shape/type).
+### The Ideal Type (<KoreanInlinePhrase korean="이상형" rom="isanghyeong" />)
+The most common question on the island is about one's **<KoreanInlinePhrase korean="이상형" rom="isanghyeong" />**.
+* **<KoreanInlinePhrase korean="이상" rom="isang" />** (ideal) + **<KoreanInlinePhrase korean="형" rom="hyeong" />** (shape/type).
 
-Contestants often shorten this to just **<a lang="ko" href={sajeonPhrase("상?")}>상?</a>** (*sang?*) when asking someone about their visual or personality blueprint. In the Inferno (**<a lang="ko" href={sajeonPhrase("지옥")}>지옥</a>** / *ji-ok*), where social indicators like age and job are hidden, your *sang* is the primary way others perceive your compatibility and status.
+Contestants often shorten this to just **<KoreanInlinePhrase korean="상?" rom="sang?" />** when asking someone about their visual or personality blueprint. In the Inferno (**<KoreanInlinePhrase korean="지옥" rom="jiok" />**), where social indicators like age and job are hidden, your *sang* is the primary way others perceive your compatibility and status.
 
 ### The Paradise Protocol
-The transition to **<a lang="ko" href={sajeonPhrase("천국도")}>천국도</a>** (*cheongukdo*) follows a specific linguistic script. When a contestant reveals their Paradise pick, they use this iconic line:
+The transition to **<KoreanInlinePhrase korean="천국도" rom="cheongukdo" />** follows a specific linguistic script. When a contestant reveals their Paradise pick, they use this iconic line:
 
 ![Paradise Selection](/images/paradise-selection.JPG)
 
-> **<a lang="ko" href={sajeonPhrase("제가 천국도에 함께 가고 싶은 분은...")}>"제가 천국도에 함께 가고 싶은 분은..."</a>**
+> **“<KoreanInlinePhrase korean="제가 천국도에 함께 가고 싶은 분은..." rom="jega cheongukdo-e hamkke gago sipeun buneun..." />”**
 > *(the person I want to go to paradise with is...)*
 
-* **<a lang="ko" href={sajeonPhrase("제가")}>제가</a>** (*je-ga*): I (polite)
-* **<a lang="ko" href={sajeonPhrase("천국도에")}>천국도에</a>** (*cheongukdo-e*): to Paradise
-* **<a lang="ko" href={sajeonPhrase("함께")}>함께</a>** (*ham-kke*): together
-* **<a lang="ko" href={sajeonPhrase("가고 싶은")}>가고 싶은</a>** (*ga-go sipeun*): want to go
-* **<a lang="ko" href={sajeonPhrase("분은")}>분은</a>** (*bun-eun*): the person (polite)
+* **<KoreanInlinePhrase korean="제가" rom="jega" />**: I (polite)
+* **<KoreanInlinePhrase korean="천국도에" rom="cheongukdo-e" />**: to Paradise
+* **<KoreanInlinePhrase korean="함께" rom="hamkke" />**: together
+* **<KoreanInlinePhrase korean="가고 싶은" rom="gago sipeun" />**: want to go
+* **<KoreanInlinePhrase korean="분은" rom="buneun" />**: the person (polite)
 
 Once in Paradise, the interrogation begins to establish hierarchy:
-* **<a lang="ko" href={sajeonPhrase("몇 살이세요?")}>몇 살이세요?</a>** (*myeot sariseyo?* / how old are you?)
-* **<a lang="ko" href={sajeonPhrase("무슨 일을 하세요?")}>무슨 일을 하세요?</a>** (*museun ireul haseyo?* / what do you do?)
+* **<KoreanInlinePhrase korean="몇 살이세요?" rom="myeot sariseyo?" />**: how old are you?
+* **<KoreanInlinePhrase korean="무슨 일을 하세요?" rom="museun ireul haseyo?" />**: what do you do?
 
-### The Debrief: <span lang="ko">어땠어?</span>
-Upon returning from Paradise to the Inferno (**<a lang="ko" href={sajeonPhrase("솔로지옥")}>솔로지옥</a>** / *sollo ji-ok*), the group immediately engages in a status report:
+### The Debrief: <KoreanInlinePhrase korean="어땠어?" rom="eottaesseo?" />
+Upon returning from Paradise to the Inferno (**<KoreanInlinePhrase korean="솔로지옥" rom="sollo jiok" />**), the group immediately engages in a status report:
 
-* **<a lang="ko" href={sajeonPhrase("재밌었어? / 어땠어?")}>재밌었어? / 어땠어?</a>** (*jaemisseosseo? / ottesseo?*): did you have fun? / how was it?
-* **<a lang="ko" href={sajeonPhrase("많이 얘기했어?")}>많이 얘기했어?</a>** (*mani yaegihaesseo?*): did you talk a lot?
-* **<a lang="ko" href={sajeonPhrase("분위기 어땠어? / 잘 맞았어?")}>분위기 어땠어? / 잘 맞았어?</a>** (*bunwigi ottesseo? / jal majasseo?*): how was the vibe? / did you click?
+* **<KoreanInlinePhrase korean="재밌었어?" rom="jaemisseosseo?" /> / <KoreanInlinePhrase korean="어땠어?" rom="eottaesseo?" />**: did you have fun? / how was it?
+* **<KoreanInlinePhrase korean="많이 얘기했어?" rom="mani yaegihaesseo?" />**: did you talk a lot?
+* **<KoreanInlinePhrase korean="분위기 어땠어?" rom="bunwigi eottaesseo?" /> / <KoreanInlinePhrase korean="잘 맞았어?" rom="jal majasseo?" />**: how was the vibe? / did you click?
 
 ### Reactive Slang
 The dialogue in the camp is dominated by reactive words that signal agreement, shock, or consensus:
 
-* **<a lang="ko" href={sajeonPhrase("진짜?")}>진짜?</a>** (*jinjja?*): really?
-* **<a lang="ko" href={sajeonPhrase("미쳤어!")}>미쳤어!</a>** (*michyeosseo!*): this is crazy!
-* **<a lang="ko" href={sajeonPhrase("솔직히...")}>솔직히...</a>** (*soljikhi...*): honestly...
-* **<a lang="ko" href={sajeonPhrase("그치?")}>그치?</a>** (*geuchi?*): right?
-* **<a lang="ko" href={sajeonPhrase("엄청")}>엄청</a>** (*eomcheong*): super / extremely
-* **<a lang="ko" href={sajeonPhrase("귀여워")}>귀여워</a>** (*gwiyeowo*): cute
-* **<a lang="ko" href={sajeonPhrase("아이고")}>아이고</a>** (*aigo*): oh no / geez
+* **<KoreanInlinePhrase korean="진짜?" rom="jinjja?" />**: really?
+* **<KoreanInlinePhrase korean="미쳤어!" rom="michyeosseo!" />**: this is crazy!
+* **<KoreanInlinePhrase korean="솔직히..." rom="soljikhi..." />**: honestly...
+* **<KoreanInlinePhrase korean="그치?" rom="geuchi?" />**: right?
+* **<KoreanInlinePhrase korean="엄청" rom="eomcheong" />**: super / extremely
+* **<KoreanInlinePhrase korean="귀여워" rom="gwiyeowo" />**: cute
+* **<KoreanInlinePhrase korean="아이고" rom="aigo" />**: oh no / geez
 
 ### The Final Selection
 The show concludes with a final commitment of intent:
 
 ![The Final Selection](/images/exit-protocol.JPG)
 
-> **<a lang="ko" href={sajeonPhrase("제가 지옥도에서 함께 나가고 싶은 사람은...")}>"제가 지옥도에서 함께 나가고 싶은 사람은..."</a>**
+> **“<KoreanInlinePhrase korean="제가 지옥도에서 함께 나가고 싶은 사람은..." rom="jega jiokdo-eseo hamkke nagago sipeun sarameun..." />”**
 > *(the person I want to leave inferno island with is...)*
 
-* **<a lang="ko" href={sajeonPhrase("제가")}>제가</a>** (*je-ga*): I (polite/formal)
-* **<a lang="ko" href={sajeonPhrase("지옥도에서")}>지옥도에서</a>** (*ji-ok-do-eseo*): from inferno island
-* **<a lang="ko" href={sajeonPhrase("함께")}>함께</a>** (*ham-kke*): together
-* **<a lang="ko" href={sajeonPhrase("나가고 싶은")}>나가고 싶은</a>** (*na-ga-go sipeun*): want to leave with
-* **<a lang="ko" href={sajeonPhrase("사람은")}>사람은</a>** (*sarameun*): the person
+* **<KoreanInlinePhrase korean="제가" rom="jega" />**: I (polite/formal)
+* **<KoreanInlinePhrase korean="지옥도에서" rom="jiokdo-eseo" />**: from inferno island
+* **<KoreanInlinePhrase korean="함께" rom="hamkke" />**: together
+* **<KoreanInlinePhrase korean="나가고 싶은" rom="nagago sipeun" />**: want to leave with
+* **<KoreanInlinePhrase korean="사람은" rom="sarameun" />**: the person
 
 Understanding the weight behind these choices is the difference between simply knowing the words and actually navigating the social terrain.

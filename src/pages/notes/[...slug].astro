@@ -67,7 +67,7 @@ const linkedApp = language === 'korean'
 	: null;
 ---
 
-<Layout title={`${entry.data.title} | san serif`} description={entry.data.description}>
+<Layout title={`${entry.data.title} | san serif`} description={entry.data.description} image={entry.data.thumbnail}>
 	<main class="wrapper">
 		<a href={language ? `/learn/${language}` : isTangent(entry) ? '/tangents' : '/notes'} class="back-link">← {language ? `Back to ${language[0].toUpperCase() + language.slice(1)} course` : isTangent(entry) ? 'Back to Tangents' : 'Back to notes'}</a>
 

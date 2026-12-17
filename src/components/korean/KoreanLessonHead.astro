@@ -10,9 +10,10 @@
 interface Props {
   levels?: Array<'formal' | 'polite' | 'casual'>;
   initialLevel?: 'formal' | 'polite' | 'casual';
+  showLevelPicker?: boolean;
 }
 
-const { levels = ['formal', 'polite', 'casual'], initialLevel } = Astro.props;
+const { levels = ['formal', 'polite', 'casual'], initialLevel, showLevelPicker = true } = Astro.props;
 const defaultLevel = initialLevel && levels.includes(initialLevel)
   ? initialLevel
   : levels.includes('polite') ? 'polite' : levels[0];
@@ -41,13 +42,15 @@ const segments = {
     </button>
   </div>
 
-  <div class="segmented-control" id="level-picker" data-default-level={defaultLevel}>
-    {levels.map((level) => (
-      <button class:list={['segment', level === defaultLevel && 'active']} data-level={level} onclick={`setLevel('${level}', this)`} title={segments[level].title}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" set:html={segments[level].svg} />
-      </button>
-    ))}
-  </div>
+  {showLevelPicker && (
+    <div class="segmented-control" id="level-picker" data-default-level={defaultLevel}>
+      {levels.map((level) => (
+        <button class:list={['segment', level === defaultLevel && 'active']} data-level={level} onclick={`setLevel('${level}', this)`} title={segments[level].title}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" set:html={segments[level].svg} />
+        </button>
+      ))}
+    </div>
+  )}
 </div>
 
 <script is:inline>
@@ -90,7 +93,7 @@ const segments = {
     const btn = document.getElementById('rom-toggle');
     const roms = document.querySelectorAll('.rom');
     btn.classList.toggle('active');
-    roms.forEach(r => r.style.display = btn.classList.contains('active') ? 'block' : 'none');
+    roms.forEach(r => r.style.display = btn.classList.contains('active') ? (r.closest('.kr-inline') ? 'inline' : 'block') : 'none');
   };
 
   window.speak = function (text) {
@@ -109,7 +112,9 @@ const segments = {
 
   document.addEventListener('DOMContentLoaded', () => {
     const picker = document.getElementById('level-picker');
-    window.setLevel(picker.dataset.defaultLevel);
+    if (picker) {
+      window.setLevel(picker.dataset.defaultLevel);
+    }
   });
 </script>
 

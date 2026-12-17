@@ -37,7 +37,7 @@
         link.innerHTML = el.dataset.plain;
         if (mode === 'romaji') {
           romEl.innerText = el.dataset.romaji;
-          romEl.style.display = 'block';
+          romEl.style.display = el.classList.contains('jp-inline') ? 'inline' : 'block';
         } else {
           romEl.style.display = 'none';
         }
