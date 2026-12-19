@@ -6,6 +6,13 @@ const { app } = Astro.props;
 const details = appDetails[app];
 const features = appFeatures[app];
 const isPaid = details.purchase === 'paid';
+const mascots: Partial<Record<AppSlug, { src: string; alt: string }>> = {
+  kaku: { src: '/images/mascots/kaku-thinking.png', alt: "Kaku's brush mascot thinking" },
+  sajeon: { src: '/images/mascots/sajeon-reader.png', alt: "Sajeon's magpie mascot with a book" },
+  tsugi: { src: '/images/mascots/tsugi-word-search.png', alt: "Tsugi's fox mascot searching for a word" },
+  yinpin: { src: '/images/mascots/yinpin-memory-links.png', alt: "Yinpin's spirit mascot with memory links" },
+};
+const mascot = mascots[app];
 const freeFeatures = features.filter(feature => feature.access === 'Free');
 const premiumFeatures = features.filter(feature => feature.access === 'Premium');
 const includedFeatures = features.filter(feature => feature.access === 'Included');
@@ -16,10 +23,13 @@ const oneLiner = (description: string) => {
 
 <section class="feature-guide" aria-labelledby={`${app}-guide-title`}>
   <header class="feature-header">
-    <p class="guide-eyebrow">MADE FOR THE WAY YOU STUDY</p>
-    <h2 id={`${app}-guide-title`}>{details.name}, in detail.</h2>
-    <p class="guide-purpose">{details.purpose}</p>
-    <p class="guide-devices">{details.devices}</p>
+    <div class="feature-copy">
+      <p class="guide-eyebrow">MADE FOR THE WAY YOU STUDY</p>
+      <h2 id={`${app}-guide-title`}>{details.name}, in detail.</h2>
+      <p class="guide-purpose">{details.purpose}</p>
+      <p class="guide-devices">{details.devices}</p>
+    </div>
+    {mascot && <img class="feature-mascot" src={mascot.src} alt={mascot.alt} loading="lazy" decoding="async" />}
   </header>
   <div class:list={['plans-grid', { 'plans-paid': isPaid }]} aria-label={`${details.name} features`}>
     {isPaid ? <section class="plan-column included-column" aria-labelledby={`${app}-included-title`}>
@@ -46,7 +56,9 @@ const oneLiner = (description: string) => {
 
 <style>
   .feature-guide { max-width: 1080px; margin: 70px auto 90px; padding: 36px 0 0; border-top: 1px solid #e5e5e5; text-align: left; }
-  .feature-header { margin-bottom: 36px; }
+  .feature-header { display: grid; grid-template-columns: minmax(0, 1fr) clamp(120px, 20%, 220px); align-items: center; gap: clamp(16px, 4vw, 36px); margin-bottom: 36px; }
+  .feature-copy { min-width: 0; }
+  .feature-mascot { display: block; width: 100%; max-height: 200px; object-fit: contain; justify-self: end; }
   .guide-eyebrow { color: #777; font-size: .68rem; font-weight: 700; letter-spacing: .14em; margin: 0 0 15px; }
   h2 { margin: 0 0 12px; color: #111; font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.2; letter-spacing: -.045em; }
   .guide-purpose { max-width: 48rem; color: #555; font-size: 1rem; line-height: 1.65; margin: 0 0 16px; }
@@ -66,6 +78,8 @@ const oneLiner = (description: string) => {
   .feature-card p { color: #737373; font-size: .72rem; line-height: 1.4; margin: 0; }
   @media (max-width: 520px) {
     .feature-guide { margin: 45px auto 65px; }
+    .feature-header { grid-template-columns: minmax(0, 1fr) 92px; gap: 12px; }
+    .feature-mascot { max-height: 130px; }
     .plans-grid { grid-template-columns: 1fr; }
     .plan-column { padding: 16px; }
     .plan-heading { min-height: auto; }

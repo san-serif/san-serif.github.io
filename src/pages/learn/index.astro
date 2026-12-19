@@ -5,7 +5,8 @@ import CourseArtwork from '../../components/CourseArtwork.astro';
 import { courseSequence, isTangent } from '../../lib/notesGrouping';
 
 const notes = await getCollection('notes');
-const featuredTangent = notes.filter(isTangent).sort((a, b) => b.data.order - a.data.order).find(note => note.data.thumbnail);
+const featuredTangent = notes.find(note => note.id === 'single-inferno-attraction' && note.data.thumbnail)
+  ?? notes.filter(isTangent).sort((a, b) => b.data.order - a.data.order).find(note => note.data.thumbnail);
 const courses = [
   { key: 'JAPANESE', slug: 'japanese', name: 'Japanese', native: '日本語', levels: 'JLPT N5 → N1', description: 'Build from everyday sentences to the nuance of advanced Japanese.' },
   { key: 'KOREAN', slug: 'korean', name: 'Korean', native: '한국어', levels: 'TOPIK I → II', description: 'Learn the grammar and speech levels behind natural Korean.' },

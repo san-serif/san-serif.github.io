@@ -5,32 +5,36 @@ import Layout from '../../layouts/Layout.astro';
 <Layout title="Free Language Tools | san serif" description="Use free, browser-based language tools for Japanese, Korean, and Chinese study, including quick conjugators and a limited Pinyin-to-Jyutping converter.">
   <main class="tools-page wrapper">
     <header class="tools-header">
-      <p class="eyebrow">FREE LANGUAGE TOOLS</p>
+      <p class="eyebrow">THE TOOL SHELF · FREE TO USE</p>
       <h1>Small tools for language study.</h1>
       <p>Use these browser-based helpers alongside the lessons. Your text stays in your browser.</p>
     </header>
 
     <section class="tool-list" aria-label="Available tools">
       <a class="tool-card" href="/tools/korean-conjugator/">
-        <span class="tool-language">KOREAN</span>
+        <span class="tool-card-top"><span class="tool-language">KOREAN</span><span class="tool-number">01</span></span>
+        <span class="tool-glyph" lang="ko" aria-hidden="true">가</span>
         <h2>Korean verb and adjective conjugator</h2>
         <p>See common forms across casual, standard-polite, and formal speech levels, based on Sajeon’s free basic conjugations.</p>
         <span class="tool-link">Open the conjugator <span aria-hidden="true">→</span></span>
       </a>
       <a class="tool-card" href="/tools/japanese-conjugator/">
-        <span class="tool-language">JAPANESE</span>
+        <span class="tool-card-top"><span class="tool-language">JAPANESE</span><span class="tool-number">02</span></span>
+        <span class="tool-glyph" lang="ja" aria-hidden="true">活</span>
         <h2>Japanese verb and adjective conjugator</h2>
         <p>Explore common plain and polite forms based on the inspected TokeiTango, Kaku, and Tsugi conjugators.</p>
         <span class="tool-link">Open the conjugator <span aria-hidden="true">→</span></span>
       </a>
       <a class="tool-card" href="/tools/pinyin-to-jyutping/">
-        <span class="tool-language">CHINESE</span>
+        <span class="tool-card-top"><span class="tool-language">CHINESE</span><span class="tool-number">03</span></span>
+        <span class="tool-glyph" lang="zh" aria-hidden="true">粤</span>
         <h2>Pinyin to Jyutping converter</h2>
         <p>Convert a small set of verified Mandarin Pinyin words and phrases to Cantonese Jyutping; ambiguous inputs are not guessed.</p>
         <span class="tool-link">Open the converter <span aria-hidden="true">→</span></span>
       </a>
       <a class="tool-card" href="/tools/kana-converter/">
-        <span class="tool-language">JAPANESE</span>
+        <span class="tool-card-top"><span class="tool-language">JAPANESE</span><span class="tool-number">04</span></span>
+        <span class="tool-glyph" lang="ja" aria-hidden="true">あ</span>
         <h2>Japanese kana and romaji converter</h2>
         <p>Convert between hiragana and katakana, or see Hepburn-style romaji for kana. Kanji readings are not guessed.</p>
         <span class="tool-link">Open the converter <span aria-hidden="true">→</span></span>
@@ -40,17 +44,27 @@ import Layout from '../../layouts/Layout.astro';
 </Layout>
 
 <style>
-  .tools-page { max-width: 860px; padding-bottom: 120px; }
-  .tools-header { margin: 12px 0 56px; max-width: 680px; }
-  .eyebrow { color: #888; font-size: .7rem; font-weight: 700; letter-spacing: .15em; margin: 0 0 18px; }
-  h1 { margin: 0 0 18px; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.065em; }
-  .tools-header > p:last-child { color: #666; font-size: 1rem; line-height: 1.7; margin: 0; }
-  .tool-list { border-top: 1px solid #e6e6e6; }
-  .tool-card { display: block; padding: 26px 8px; border-bottom: 1px solid #e6e6e6; color: #111; text-decoration: none; transition: background .2s; }
-  .tool-card:hover { background: #fafafa; }
+  .tools-page { max-width: 960px; padding-bottom: 120px; }
+  .tools-header { position: relative; margin: 12px 0 48px; padding: 30px 34px 32px; max-width: 760px; overflow: hidden; border: 1px solid #e8e4dc; border-radius: 22px; background-color: #fff; background-image: linear-gradient(110deg, #f7f5f0 0%, rgba(255,255,255,.92) 52%, rgba(255,255,255,.2) 100%), url('/images/fuji.png'); background-position: center, left center; background-size: cover, auto 90%; background-repeat: no-repeat; }
+  .eyebrow { position: relative; z-index: 1; display: inline-flex; margin: 0 0 20px; padding: 7px 10px; border: 1px solid #e6e1d7; border-radius: 999px; background: rgba(255,255,255,.72); color: #77736b; font-size: .65rem; font-weight: 700; letter-spacing: .13em; }
+  h1 { position: relative; z-index: 1; max-width: 600px; margin: 0 0 16px; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.02; letter-spacing: -.07em; }
+  .tools-header > p:last-child { position: relative; z-index: 1; max-width: 530px; margin: 0; color: #666; font-size: .96rem; line-height: 1.7; }
+  .tool-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .tool-card { position: relative; display: flex; min-height: 290px; flex-direction: column; align-items: flex-start; padding: 22px 24px 20px; overflow: hidden; border: 1px solid #e7e3dc; border-radius: 18px; background: #faf9f6; color: #111; text-decoration: none; transition: border-color .2s, background .2s, transform .2s, box-shadow .2s; }
+  .tool-card:hover { transform: translateY(-3px); border-color: #d3cec4; background: #fff; box-shadow: 0 14px 30px rgba(35, 30, 20, .07); }
   .tool-card:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
-  .tool-language { color: #888; font-size: .68rem; font-weight: 700; letter-spacing: .14em; }
-  h2 { margin: 10px 0; font-size: 1.3rem; letter-spacing: -.035em; }
-  .tool-card p { margin: 0 0 16px; max-width: 620px; color: #666; font-size: .9rem; line-height: 1.6; }
-  .tool-link { display: inline-flex; gap: 8px; align-items: center; font-size: .82rem; font-weight: 650; }
+  .tool-card-top { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+  .tool-language { color: #77736b; font-size: .65rem; font-weight: 700; letter-spacing: .14em; }
+  .tool-number { color: #aaa59b; font-family: ui-monospace, monospace; font-size: .72rem; }
+  .tool-glyph { display: grid; width: 48px; height: 48px; place-items: center; margin: 22px 0 14px; border-radius: 14px; background: #efede7; color: #46433d; font-family: "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif; font-size: 1.55rem; font-weight: 550; }
+  h2 { margin: 0 0 9px; font-size: 1.18rem; letter-spacing: -.04em; line-height: 1.25; }
+  .tool-card p { max-width: 420px; margin: 0 0 20px; color: #666; font-size: .85rem; line-height: 1.65; }
+  .tool-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid #e8e4dc; color: #222; font-size: .78rem; font-weight: 650; }
+  .tool-link span { transition: transform .2s; }
+  .tool-card:hover .tool-link span { transform: translateX(3px); }
+  @media (max-width: 650px) {
+    .tools-header { margin-bottom: 30px; padding: 24px 22px; background-position: center, 35% center; background-size: cover, auto 80%; }
+    .tool-list { grid-template-columns: 1fr; gap: 12px; }
+    .tool-card { min-height: 260px; }
+  }
 </style>

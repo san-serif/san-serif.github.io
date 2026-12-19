@@ -97,10 +97,33 @@ const segments = {
   };
 
   window.speak = function (text) {
-    window.synth.cancel();
+    if (window.synth.speaking || window.synth.pending) {
+      console.info('[speech-debug] cancel-before-replacement', { language: 'ko-KR', speaking: window.synth.speaking, pending: window.synth.pending });
+      window.synth.cancel();
+    }
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'ko-KR';
     utter.rate = 0.85;
+    utter.volume = 1;
+    // TEMP: Remove these diagnostics once the Firefox playback issue is understood.
+    const speechQueuedAt = performance.now();
+    const logSpeechEvent = (name, event) => {
+      console.info(`[speech-debug] ${name}`, {
+        language: utter.lang,
+        voiceName: utter.voice ? utter.voice.name : 'system default',
+        voiceLanguage: utter.voice ? utter.voice.lang : null,
+        rate: utter.rate,
+        volume: utter.volume,
+        characterCount: text.length,
+        sinceQueuedMs: Math.round(performance.now() - speechQueuedAt),
+        ...(event.error ? { error: event.error } : {}),
+        ...(Number.isFinite(event.charIndex) ? { charIndex: event.charIndex } : {}),
+        ...(Number.isFinite(event.elapsedTime) ? { speechElapsedSeconds: event.elapsedTime } : {}),
+      });
+    };
+    utter.addEventListener('start', event => logSpeechEvent('start', event));
+    utter.addEventListener('end', event => logSpeechEvent('end', event));
+    utter.addEventListener('error', event => logSpeechEvent('error', event));
     window.synth.speak(utter);
   };
 

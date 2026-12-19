@@ -13,7 +13,10 @@ const { title, description } = Astro.props;
   <main class="tool-page wrapper">
     <a class="back-link" href="/tools">← All tools</a>
     <header class="tool-header">
-      <p class="eyebrow">FREE LANGUAGE TOOL</p>
+      <div class="tool-header-meta">
+        <p class="eyebrow">SAN SERIF STUDIO · FREE TOOL</p>
+        <span class="tool-local"><span aria-hidden="true">●</span> Runs in your browser</span>
+      </div>
       <h1>{title}</h1>
       <p>{description}</p>
     </header>
@@ -22,12 +25,58 @@ const { title, description } = Astro.props;
 </Layout>
 
 <style>
-  .tool-page { max-width: 860px; padding-bottom: 120px; }
-  .back-link { color: #888; text-decoration: none; font-size: .82rem; font-weight: 600; }
-  .back-link:hover { color: #111; }
-  .tool-header { margin: 42px 0 42px; max-width: 680px; }
-  .eyebrow { color: #888; font-size: .7rem; font-weight: 700; letter-spacing: .15em; margin: 0 0 18px; }
-  h1 { margin: 0 0 18px; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.065em; }
-  .tool-header > p:last-child { color: #666; font-size: 1rem; line-height: 1.7; margin: 0; }
-  @media (max-width: 600px) { .tool-header { margin: 36px 0; } }
+  .tool-page { max-width: 960px; padding-bottom: 120px; }
+  .back-link { display: inline-flex; align-items: center; padding: 8px 12px; border: 1px solid #e8e4dc; border-radius: 999px; color: #77736b; text-decoration: none; font-size: .76rem; font-weight: 600; transition: border-color .2s, color .2s; }
+  .back-link:hover { border-color: #bbb5aa; color: #111; }
+  .tool-header { max-width: 760px; margin: 34px 0 30px; padding: 30px 34px 32px; border: 1px solid #e8e4dc; border-radius: 22px; background: linear-gradient(110deg, #f7f5f0 0%, #fff 74%); }
+  .tool-header-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .eyebrow { margin: 0; padding: 7px 10px; border: 1px solid #e8e4dc; border-radius: 999px; color: #77736b; font-size: .63rem; font-weight: 700; letter-spacing: .13em; }
+  .tool-local { display: inline-flex; align-items: center; gap: 6px; color: #89857d; font-size: .72rem; }
+  .tool-local span { color: #8d9b72; font-size: .58rem; }
+  h1 { margin: 0 0 14px; font-size: clamp(2.4rem, 6vw, 4.1rem); line-height: 1.02; letter-spacing: -.07em; }
+  .tool-header > p:last-child { max-width: 630px; margin: 0; color: #666; font-size: .96rem; line-height: 1.7; }
+  @media (max-width: 600px) { .tool-header { margin: 28px 0 24px; padding: 24px 22px; } }
+</style>
+
+<style is:global>
+  .tool-page .tool-panel { margin: 0; padding: clamp(20px, 4vw, 34px); border: 1px solid #e6e1d8; border-radius: 20px; background: linear-gradient(135deg, #f9f8f4 0%, #fff 74%); box-shadow: 0 16px 42px rgba(35, 30, 20, .06); }
+  .tool-page .tool-panel label, .tool-page .tool-panel legend { color: #282722; font-size: .86rem; font-weight: 650; }
+  .tool-page .tool-panel input[type="text"], .tool-page .tool-panel textarea, .tool-page .tool-panel select { border: 1px solid #d9d5cc; border-radius: 10px; background: #fff; color: #24231f; font-family: inherit; transition: border-color .18s, box-shadow .18s; }
+  .tool-page .tool-panel input[type="text"], .tool-page .tool-panel select { min-height: 50px; padding: 12px 14px; }
+  .tool-page .tool-panel textarea { min-height: 132px; padding: 14px; line-height: 1.7; }
+  .tool-page .tool-panel input:focus-visible, .tool-page .tool-panel textarea:focus-visible, .tool-page .tool-panel select:focus-visible { outline: 2px solid rgba(138, 125, 97, .35); outline-offset: 2px; border-color: #8a7d61; }
+  .tool-page .field-hint { margin: 0 0 13px; color: #77736b; font-size: .79rem; line-height: 1.55; }
+  .tool-page .tool-panel fieldset { gap: 9px 18px; margin-top: 23px; }
+  .tool-page .tool-panel fieldset legend { margin-bottom: 10px; }
+  .tool-page .tool-panel .choice { color: #4a4841; }
+  .tool-page .tool-panel .choice input { accent-color: #5d594d; }
+  .tool-page .tool-panel .actions { gap: 10px; margin-top: 20px; }
+  .tool-page .tool-panel button { min-height: 44px; padding: 10px 16px; border: 1px solid #d3cfc5; border-radius: 9px; background: #fff; color: #292822; font: inherit; font-size: .82rem; font-weight: 600; transition: background .18s, border-color .18s, color .18s, transform .18s; }
+  .tool-page .tool-panel button:hover { transform: translateY(-1px); border-color: #8e8879; }
+  .tool-page .tool-panel button:focus-visible { outline: 2px solid #5d594d; outline-offset: 3px; }
+  .tool-page .tool-panel .primary-button { border-color: #24231f; background: #24231f; color: #fff; }
+  .tool-page .tool-panel .primary-button:hover { border-color: #46443d; background: #46443d; }
+  .tool-page .tool-panel .clear-button { margin-left: auto; color: #77736b; }
+  .tool-page .status { color: #69665e; font-size: .8rem; }
+  .tool-page .results { margin-top: 28px; }
+  .tool-page .results h2 { color: #25241f; }
+  .tool-page .result-card, .tool-page .results-list > li { border-color: #e6e1d8; border-radius: 12px; background: rgba(255,255,255,.78); }
+  .tool-page .form-word, .tool-page .jyutping-output { color: #22211d; }
+  .tool-page .tool-guide { max-width: 760px; margin: 54px 0 0; padding-top: 28px; border-top: 1px solid #e6e1d8; }
+  .tool-page .tool-guide h2 { margin: 28px 0 10px; color: #26251f; font-size: 1.16rem; letter-spacing: -.035em; }
+  .tool-page .tool-guide h2:first-child { margin-top: 0; }
+  .tool-page .tool-guide p, .tool-page .related-links p { color: #69665e; font-size: .87rem; line-height: 1.75; }
+  .tool-page .tool-guide p { margin: 0 0 14px; }
+  .tool-page .tool-guide strong { color: #38362f; }
+  .tool-page .tool-guide a, .tool-page .related-links a { color: #292822; text-underline-offset: 3px; }
+  .tool-page .related-links { margin-top: 38px; padding: 20px 22px 12px; border: 1px solid #e8e4dc; border-radius: 14px; background: #f9f8f4; }
+  .tool-page .related-links p { margin: 0 0 10px; }
+  .tool-page .noscript-note { padding: 13px 15px; border-color: #e5dfd4; border-radius: 10px; background: #faf8f2; color: #5e5a51; }
+  .tool-page .results .result-word, .tool-page .results .result-pinyin { color: #77736b; }
+  .tool-page .supported-entries { border-color: #e6e1d8; }
+  .tool-page .supported-entries li { border-color: #efede7; }
+  @media (max-width: 520px) {
+    .tool-page .tool-panel .clear-button { margin-left: 0; }
+    .tool-page .related-links { padding: 17px 18px 9px; }
+  }
 </style>
